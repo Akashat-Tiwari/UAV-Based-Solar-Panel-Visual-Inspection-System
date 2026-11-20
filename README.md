@@ -1,32 +1,56 @@
-# Member 4: Visualization & Inspection Reporting
+# UAV-Based Solar Panel Visual Inspection System
 
-## Assigned Module Scope
-- **Source Code**: `src/visualization.py` and `src/reporting.py`
-- **Unit Tests**: `tests/test_reporting.py`
-- **Outputs**: `outputs/reports/`
+An automated, computer-vision pipeline for capturing and analyzing aerial drone survey imagery of photovoltaic (PV) solar farms. The system supports multi-modal inspection (Thermal IR & RGB Optical) to detect cell fractures, bypass diode failures, hotspots, and soiling.
 
-## Key Responsibilities
-1. **`Visualizer` (`src/visualization.py`)**:
-   - Draw annotated bounding boxes, defect tags, and severity badges on UAV frames.
-   - Generate side-by-side thermal/optical comparison plots.
-   - Save annotated frames to `outputs/annotated/`.
+---
 
-2. **`ReportGenerator` (`src/reporting.py`)**:
-   - Aggregate fleet metrics: Total Modules, Fleet Health Index (%), Defective Count, Power Loss (kW), Financial Loss ($).
-   - Export CSV inspection logs to `outputs/reports/inspection_results.csv`.
-   - Generate executive HTML audit reports with responsive tables and styling.
-   - Generate engineering PDF audit reports using ReportLab.
+## Project Architecture
 
-## How to Test
-Run:
-```bash
-python -m unittest tests/test_reporting.py
+```text
+UAV-Based-Solar-Panel-Visual-Inspection-System/
+├── data/
+│   ├── original/           # Raw UAV aerial frames (Thermal IR & RGB Optical)
+│   ├── processed/          # CLAHE-enhanced and segmented ROI crops
+│   └── ground_truth/       # Defect annotations & benchmarks
+├── outputs/
+│   ├── annotated/          # Bounding-box overlaid survey frames
+│   └── reports/            # Inspection logs (CSV, HTML, PDF)
+├── src/
+│   ├── __init__.py         # Package exports
+│   ├── preprocessing.py    # [Member 2] Image loading, CLAHE, deskew, panel segmentation
+│   ├── detection.py        # [Member 3] Multi-modal defect classification & anomaly detection
+│   ├── evaluation.py       # [Member 3] IoU, Precision, Recall, and F1-score evaluation
+│   ├── visualization.py    # [Member 4] Bounding-box annotations & thermal colormaps
+│   ├── reporting.py        # [Member 4] Executive HTML & engineering PDF audit reports
+│   └── pipeline.py         # End-to-end inspection orchestrator
+├── tests/
+│   ├── test_preprocessing.py  # [Member 2]
+│   ├── test_detection.py      # [Member 3]
+│   └── test_reporting.py      # [Member 4]
+├── main.py                 # Entry point - runs the full pipeline
+├── requirements.txt
+└── .gitignore
 ```
 
-## GitHub Collaboration Workflow
+## Module Ownership
+
+| Member | Modules | Key Classes |
+|--------|---------|-------------|
+| **Member 2** | `preprocessing.py` | `ImagePreprocessor`, `PanelSegmenter` |
+| **Member 3** | `detection.py`, `evaluation.py` | `AnomalyDetector`, `Evaluator` |
+| **Member 4** | `visualization.py`, `reporting.py` | `Visualizer`, `ReportGenerator` |
+
+## Setup & Run
+
 ```bash
-git checkout -b member4-reporting
-git add src/visualization.py src/reporting.py tests/test_reporting.py
-git commit -m "Member 4: update PDF styling and executive summaries"
-git push origin member4-reporting
+git clone https://github.com/Akashat-Tiwari/UAV-Based-Solar-Panel-Visual-Inspection-System.git
+cd UAV-Based-Solar-Panel-Visual-Inspection-System
+pip install -r requirements.txt
+python main.py
+```
+
+## Run Tests
+
+```bash
+python -m unittest discover -s tests
 ```
